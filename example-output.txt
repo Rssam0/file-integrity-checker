@@ -1,0 +1,21 @@
+# example-output.txt - real output from my test run. the demo files are all made up.
+
+$ python3 integrity_checker.py baseline demo-files
+baseline saved to baseline.json (3 files hashed)
+  app.conf
+  users.txt
+  welcome.html
+
+# -- now I mess with the files on purpose: change one, delete one, add one --
+$ echo "debug = on" >> demo-files/app.conf && rm demo-files/users.txt && echo "you got hacked lol" > demo-files/hacker_note.txt
+
+$ python3 integrity_checker.py check demo-files
+CHANGED: app.conf
+MISSING: users.txt (was in the baseline, now gone)
+ADDED: hacker_note.txt (not in the baseline)
+
+3 problem(s) found
+
+# -- put the files back how they were --
+$ python3 integrity_checker.py check demo-files
+all good - 3 files match the baseline
